@@ -1,7 +1,7 @@
 "use client";
 
 import Link from "next/link";
-import { usePathname } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { LayoutDashboard, BookOpen, Users, User, LogOut, Newspaper } from "lucide-react";
 import { clsx, type ClassValue } from "clsx";
 import { twMerge } from "tailwind-merge";
@@ -19,6 +19,13 @@ const navItems = [
 
 export function Sidebar() {
   const pathname = usePathname();
+  const router = useRouter();
+
+  const handleLogout = () => {
+    document.cookie = "re-pakai-auth=; path=/; expires=Thu, 01 Jan 1970 00:00:00 GMT";
+    router.push("/login");
+    router.refresh();
+  };
 
   return (
     <div className="flex h-full w-64 flex-col bg-white text-green-50">
@@ -57,7 +64,10 @@ export function Sidebar() {
           <User className="mr-3 h-5 w-5 flex-shrink-0 text-green-900 group-hover:text-white" aria-hidden="true" />
           View Profile
         </button>
-        <button className="flex w-full items-center rounded-md px-2 py-2 text-sm font-medium text-black hover:bg-green-200 transition-colors cursor-pointer">
+        <button 
+          onClick={handleLogout}
+          className="flex w-full items-center rounded-md px-2 py-2 text-sm font-medium text-black hover:bg-green-200 transition-colors cursor-pointer"
+        >
           <LogOut className="mr-3 h-5 w-5 flex-shrink-0 text-green-900 group-hover:text-white" aria-hidden="true" />
           Log Out
         </button>

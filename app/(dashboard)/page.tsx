@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { DashboardChart } from "./components/DashboardChart";
+import { DashboardChart } from "../components/DashboardChart";
 import { Sparkles, TrendingDown, TrendingUp, Package, Factory, Trash2, Recycle } from "lucide-react";
 
 const recentLogs = [
