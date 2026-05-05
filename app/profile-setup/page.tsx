@@ -9,6 +9,7 @@ export default function ProfileSetupPage() {
   const [fullName, setFullName] = useState("");
   const [smeName, setSmeName] = useState("");
   const [smeType, setSmeType] = useState("");
+  const [smeDescription, setSmeDescription] = useState("");
   const [city, setCity] = useState("");
 
   const [predictedWastes, setPredictedWastes] = useState<string[]>([]);
@@ -76,7 +77,7 @@ export default function ProfileSetupPage() {
           <p className="text-center text-slate-500 mb-8">Tell us about your business so we can tailor the experience.</p>
 
           <form onSubmit={handleComplete} className="space-y-6">
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 gap-6">
               <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">Full Name</label>
                 <input
@@ -90,7 +91,7 @@ export default function ProfileSetupPage() {
               </div>
 
               <div>
-                <label className="block text-sm font-medium text-slate-700 mb-1">Business (SME) Name</label>
+                <label className="block text-sm font-medium text-slate-700 mb-1">SME Name</label>
                 <input
                   type="text"
                   required
@@ -119,6 +120,18 @@ export default function ProfileSetupPage() {
               </div>
 
               <div>
+                <label className="block text-sm font-medium text-slate-700 mb-1">SME Description</label>
+                <input
+                  type="text"
+                  required
+                  value={smeDescription}
+                  onChange={(e) => setSmeDescription(e.target.value)}
+                  className="w-full px-4 py-3 rounded-lg border border-slate-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 transition-colors"
+                  placeholder="Green Farms"
+                />
+              </div>
+
+              <div>
                 <label className="block text-sm font-medium text-slate-700 mb-1">City</label>
                 <select
                   required
@@ -135,66 +148,6 @@ export default function ProfileSetupPage() {
                 </select>
               </div>
             </div>
-
-            {/* AI Waste Prediction Section */}
-            {smeType && (
-              <div className="mt-8 p-6 bg-gradient-to-br from-emerald-50 to-emerald-100 rounded-xl border border-emerald-200">
-                <div className="flex items-center gap-2 mb-4">
-                  <Sparkles className="w-5 h-5 text-emerald-600" />
-                  <h3 className="text-lg font-semibold text-emerald-900">AI Predicted Waste Streams</h3>
-                </div>
-                <p className="text-sm text-emerald-800 mb-4">
-                  Based on your business type, we predict you might generate the following waste. Please check the ones that apply to you.
-                </p>
-
-                <div className="space-y-2 mb-6">
-                  {allDisplayWastes.map((waste) => {
-                    const isPredicted = predictedWastes.includes(waste);
-                    const isSelected = selectedWastes.includes(waste);
-                    return (
-                      <label key={waste} className="flex items-center gap-3 p-3 bg-white rounded-lg border border-emerald-100 cursor-pointer hover:border-emerald-300 transition-colors shadow-sm">
-                        <div className={`flex items-center justify-center w-5 h-5 rounded border ${isSelected ? 'bg-emerald-600 border-emerald-600' : 'border-slate-300'}`}>
-                          {isSelected && <Check className="w-3 h-3 text-white" />}
-                        </div>
-                        <input
-                          type="checkbox"
-                          className="hidden"
-                          checked={isSelected}
-                          onChange={() => handleToggleWaste(waste)}
-                        />
-                        <span className="text-sm font-medium text-slate-700">{waste}</span>
-                        {isPredicted && (
-                          <span className="ml-auto text-xs bg-emerald-100 text-emerald-700 px-2 py-0.5 rounded-full font-medium">Predicted</span>
-                        )}
-                      </label>
-                    );
-                  })}
-                </div>
-
-                <div className="flex gap-2">
-                  <input
-                    type="text"
-                    value={customWaste}
-                    onChange={(e) => setCustomWaste(e.target.value)}
-                    placeholder="Add other waste type..."
-                    className="flex-1 px-4 py-2 rounded-lg border border-emerald-200 focus:outline-none focus:ring-2 focus:ring-emerald-500 text-sm"
-                    onKeyDown={(e) => {
-                      if (e.key === 'Enter') {
-                        e.preventDefault();
-                        handleAddCustomWaste();
-                      }
-                    }}
-                  />
-                  <button
-                    type="button"
-                    onClick={handleAddCustomWaste}
-                    className="flex items-center gap-1 px-4 py-2 bg-emerald-600 hover:bg-emerald-700 text-white font-medium rounded-lg transition-colors text-sm"
-                  >
-                    <Plus className="w-4 h-4" /> Add
-                  </button>
-                </div>
-              </div>
-            )}
 
             <div className="pt-6">
               <button
