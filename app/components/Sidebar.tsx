@@ -49,7 +49,7 @@ export function Sidebar() {
             >
               <Icon
                 className={cn(
-                  "mr-3 h-5 w-5 flex-shrink-0",
+                  "mr-3 h-5 w-5 shrink-0",
                   isActive ? "text-green-900" : "text-green-900"
                 )}
                 aria-hidden="true"
@@ -61,14 +61,14 @@ export function Sidebar() {
       </nav>
       <div className="p-4 space-y-2">
         <button className="flex w-full items-center rounded-md px-2 py-2 text-sm font-medium text-black hover:bg-green-200 transition-colors cursor-pointer">
-          <User className="mr-3 h-5 w-5 flex-shrink-0 text-green-900 group-hover:text-white" aria-hidden="true" />
+          <User className="mr-3 h-5 w-5 shrink-0 text-green-900 group-hover:text-white" aria-hidden="true" />
           View Profile
         </button>
-        <button 
+        <button
           onClick={handleLogout}
           className="flex w-full items-center rounded-md px-2 py-2 text-sm font-medium text-black hover:bg-green-200 transition-colors cursor-pointer"
         >
-          <LogOut className="mr-3 h-5 w-5 flex-shrink-0 text-green-900 group-hover:text-white" aria-hidden="true" />
+          <LogOut className="mr-3 h-5 w-5 shrink-0 text-green-900 group-hover:text-white" aria-hidden="true" />
           Log Out
         </button>
       </div>

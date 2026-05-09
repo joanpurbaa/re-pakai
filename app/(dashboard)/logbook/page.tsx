@@ -1,30 +1,30 @@
-import { Edit2, Trash2, Plus } from "lucide-react";
+import { Edit2, Trash2 } from "lucide-react";
 
 const logs = [
-  { id: 1, date: "2026-05-03", category: "Organic", production: 500, waste: 12 },
-  { id: 2, date: "2026-05-02", category: "Biogas", production: 200, waste: 5 },
-  { id: 3, date: "2026-05-01", category: "Compost", production: 300, waste: 8 },
-  { id: 4, date: "2026-04-30", category: "Plastic", production: 150, waste: 25 },
-  { id: 5, date: "2026-04-29", category: "Organic", production: 450, waste: 10 },
+  { id: 1, date: "2026-05-03", product: "Batagor", productQuantity: 500, waste: "tulang bekas", wasteQuantity: 10 },
+  { id: 2, date: "2026-05-02", product: "Batagor", productQuantity: 200, waste: "tulang bekas", wasteQuantity: 10 },
+  { id: 3, date: "2026-05-01", product: "Batagor", productQuantity: 300, waste: "tulang bekas", wasteQuantity: 10 },
+  { id: 4, date: "2026-04-30", product: "Batagor", productQuantity: 150, waste: "tulang bekas", wasteQuantity: 10 },
+  { id: 5, date: "2026-04-29", product: "Batagor", productQuantity: 450, waste: "tulang bekas", wasteQuantity: 10 },
 ];
 
 export default function LogbookPage() {
   return (
-    <div className="p-8 space-y-8 max-w-6xl">
+    <div className="p-8 space-y-8">
       <div>
         <h2 className="text-3xl font-bold text-gray-900">Logbook</h2>
         <p className="text-slate-600 mt-1">Manage and track your daily production logs.</p>
       </div>
 
       <div className="bg-white rounded-2xl overflow-hidden">
-        <div className="overflow-x-auto">
           <table className="w-full text-sm text-left">
             <thead className="text-xs text-emerald-800 uppercase bg-emerald-50 border-b border-gray-200">
               <tr>
                 <th scope="col" className="px-6 py-4 font-semibold">Date</th>
-                <th scope="col" className="px-6 py-4 font-semibold">Category</th>
-                <th scope="col" className="px-6 py-4 font-semibold text-right">Production (kg)</th>
-                <th scope="col" className="px-6 py-4 font-semibold text-right">Waste (kg)</th>
+                <th scope="col" className="px-6 py-4 font-semibold">Product</th>
+                <th scope="col" className="px-6 py-4 font-semibold text-center">Product Quantity</th>
+                <th scope="col" className="px-6 py-4 font-semibold">Waste</th>
+                <th scope="col" className="px-6 py-4 font-semibold text-center">Waste Quantity</th>
                 <th scope="col" className="px-6 py-4 font-semibold text-center">Actions</th>
               </tr>
             </thead>
@@ -38,15 +38,16 @@ export default function LogbookPage() {
                     {log.date}
                   </td>
                   <td className="px-6 py-4">
-                    <span className="bg-emerald-100 text-emerald-800 text-xs font-medium px-2.5 py-0.5 rounded-full">
-                      {log.category}
-                    </span>
+                    {log.product}
                   </td>
-                  <td className="px-6 py-4 text-right text-gray-900 font-medium">
-                    {log.production}
+                  <td className="px-6 py-4 text-center text-gray-900">
+                    {log.productQuantity}
                   </td>
-                  <td className="px-6 py-4 text-right text-red-600 font-medium">
+                  <td className="px-6 py-4 text-gray-900">
                     {log.waste}
+                  </td>
+                  <td className="px-6 py-4 text-center text-gray-900">
+                    {log.wasteQuantity}
                   </td>
                   <td className="px-6 py-4">
                     <div className="flex items-center justify-center gap-3">
@@ -62,7 +63,6 @@ export default function LogbookPage() {
               ))}
             </tbody>
           </table>
-        </div>
       </div>
     </div>
   );
